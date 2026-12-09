@@ -1,0 +1,22 @@
+#
+# Trigger a safety device. The trigger source is derived from the requesting node.
+#
+# The request should be rejected if magic_number does not equal MAGIC_NUMBER.
+#
+
+uint40 MAGIC_NUMBER = 0xD3F10A7C52
+uint40 magic_number
+
+uint5 device_type               # DeviceStatus.DEVICE_TYPE_*
+uint3 device_index
+
+---
+
+uint8 RESULT_ACCEPTED                    = 0
+uint8 RESULT_REJECTED_WRONG_KEY          = 1    # magic_number != MAGIC_NUMBER
+uint8 RESULT_REJECTED_WRONG_DEVICE       = 2    # device_type or device_index do not match
+uint8 RESULT_REJECTED_SOURCE_NOT_ENABLED = 3
+uint8 RESULT_REJECTED_SOURCE_NOT_ARMED   = 4
+uint8 RESULT_REJECTED_INTERLOCK          = 5    # e.g. ground not cleared
+uint8 RESULT_REJECTED                    = 6
+uint8 result

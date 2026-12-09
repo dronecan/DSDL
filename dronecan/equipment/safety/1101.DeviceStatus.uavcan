@@ -1,0 +1,37 @@
+#
+# Generic safety device status (e.g. parachute, line cutter), one message per device.
+# Severity is reported via NodeStatus.health.
+#
+
+uint5 DEVICE_TYPE_PARACHUTE          = 0
+uint5 DEVICE_TYPE_LINE_CUTTER        = 1
+uint5 DEVICE_TYPE_FLIGHT_TERMINATION = 2
+uint5 DEVICE_TYPE_OTHER              = 31
+uint5 device_type
+
+#
+# Index among devices of the same device_type on this vehicle, e.g. 0 - primary parachute.
+# Configured on the device, independent of the node ID.
+#
+uint3 device_index
+
+uint2 STATE_DISARMED   = 0      # No trigger source armed
+uint2 STATE_ARMED      = 1      # At least one trigger source armed
+uint2 STATE_TRIGGERING = 2      # Trigger accepted, delay running (e.g. motors stopping)
+uint2 STATE_TRIGGERED  = 3      # Triggered; latched until reset or service, blocks arming
+uint2 state
+void6                           # Padding to byte boundary
+
+TriggerFlags enabled            # Sources allowed to trigger (configuration)
+TriggerFlags armed              # Sources currently armed
+TriggerFlags triggered_by       # Valid in TRIGGERING and TRIGGERED, exactly one flag set
+
+#
+# Error flags. All unused bits must be cleared.
+#
+uint8 ERROR_FLAG_SENSOR           = 1
+uint8 ERROR_FLAG_ACTUATOR         = 2
+uint8 ERROR_FLAG_POWER            = 4
+uint8 ERROR_FLAG_COMMS            = 8
+uint8 ERROR_FLAG_SERVICE_REQUIRED = 16
+uint8 error_flags

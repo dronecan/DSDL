@@ -1,0 +1,10 @@
+#
+# Nested type.
+# Safety device trigger sources. All unused bits must be cleared.
+#
+
+uint8 FLAG_MANUAL   = 1                 # Manual trigger connected to the device, e.g. button or RF link
+uint8 FLAG_AUTOMATIC_TRIGGER_SYSTEM = 2 # Automatic Trigger System of the device
+uint8 FLAG_FLIGHT_CONTROLLER       = 4  # Flight controller
+uint8 FLAG_OFFBOARD = 8                 # External source, e.g. companion computer or GCS
+uint8 flags

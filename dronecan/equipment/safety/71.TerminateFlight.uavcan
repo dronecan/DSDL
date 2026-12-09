@@ -1,0 +1,15 @@
+#
+# Request flight termination from the flight controller.
+#
+# The request should be rejected if magic_number does not equal MAGIC_NUMBER.
+#
+
+uint40 MAGIC_NUMBER = 0x5AFE7E4D1C
+uint40 magic_number
+
+---
+
+uint8 RESULT_ACCEPTED           = 0
+uint8 RESULT_REJECTED_WRONG_KEY = 1    # magic_number != MAGIC_NUMBER
+uint8 RESULT_REJECTED           = 2
+uint8 result
