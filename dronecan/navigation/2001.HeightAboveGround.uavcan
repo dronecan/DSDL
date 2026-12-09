@@ -1,0 +1,12 @@
+#
+# Height above ground, e.g. for a parachute's minimum safe deployment height.
+#
+
+float16 height_above_ground          # Meter, NaN if unknown
+
+uint2 SOURCE_NONE             = 0    # No estimate available, height_above_ground is NaN
+uint2 SOURCE_RANGE_SENSOR     = 1    # Measured by a range sensor
+uint2 SOURCE_TERRAIN_ESTIMATE = 2    # Flight computer terrain estimate
+uint2 source
+
+void6                                # Padding to byte boundary
